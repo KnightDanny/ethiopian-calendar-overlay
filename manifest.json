@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Ethiopian Calendar Overlay for Google Calendar",
+  "version": "1.0.0",
+  "description": "Shows Ethiopian calendar dates alongside Gregorian dates in Google Calendar, with Ethiopian public holidays highlighted in red.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://calendar.google.com/*"],
+      "js": ["convert.js", "holidays.js", "content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ethiopian Calendar Overlay settings"
+  }
+}
