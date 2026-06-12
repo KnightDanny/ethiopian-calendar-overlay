@@ -67,7 +67,13 @@
   }
 
   function processCell(cell) {
-    if (cell.dataset.ethStamp === renderStamp) return;
+    // Google Calendar re-renders day cells in place: it reuses the same cell
+    // element (keeping its attributes, including our stamp) but clears the
+    // children, which removes our label. So the stamp alone is not enough to
+    // decide we are done -- only skip when our label is actually still present
+    // and the settings have not changed since it was added.
+    const existingLabel = cell.querySelector(':scope > .eth-overlay-label');
+    if (existingLabel && cell.dataset.ethStamp === renderStamp) return;
 
     // Only label the outermost element carrying a datekey, never event chips.
     if (cell.parentElement && cell.parentElement.closest('[data-datekey]')) return;
